@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Coins: Buy and recharge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo">
+        <img src="TikTok_logo.svg.png" alt="TikTok">
+      </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search">
+    </div>
+    <div class="icons" style="display: flex; align-items: center; gap: 14px;">
+      <img src="upload.png" alt="Upload" style="width: 85px; height: 85px; object-fit: contain;">
+      <img src="send.png" alt="Send" style="width: 20px; height: 20px;">
+      <img src="inbox.png" alt="Inbox" style="width: 24px; height: 24px;">
+      <div class="avatar-img">
+        <img src="photo-1607596797957-74f502d89d1c.jpg" alt="Profile" style="width: 32px; height: 32px; border-radius: 50%;">
+      </div>
+    </div>
+  </header>
+
+  <div class="top-history-link-container">
+    <a href="#" class="top-history-link">View transaction history</a>
+  </div>
+
+  <div class="container">
+    <div class="title">Get Coins</div>
+    <div class="user-info">
+      <div class="avatar">
+        <img src="photo-1607596797957-74f502d89d1c.jpg" alt="Avatar">
+      </div>
+      <div>
+        <div style="font-weight: 500; font-size: 16px;">zeoxy411</div>
+        <div style="font-size: 13px; color: #888;"></div>
+      </div>
+    </div>
+
+    <div class="recharge-line" style="margin-bottom: 4px;">
+      <span class="recharge-label">Recharge:</span>
+      <span class="recharge-detail"> Save up to 31% compared to in-app purchase</span>
+    </div>
+
+    <div class="username-input-container" style="margin: 14px 0; position: relative;">
+      <label for="usernameInput" style="display: block; font-weight: 600; margin-bottom: 6px;"></label>
+      <input type="text" id="usernameInput" placeholder="Enter Username" style="width: 24%; padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      ">
+      <ul id="usernameSuggestions" style="
+        list-style: none; 
+        padding: 0; 
+        margin: 4px 0 0; 
+        display: none; 
+        width: 24%; 
+        border: 1px solid #ccc; 
+        border-radius: 8px; 
+        background: #fff; 
+        position: absolute; 
+        z-index: 1000;">
+      </ul>
+    </div>
+
+    <div class="coin-grid">
+      <div class="coin-box"><div class="coin-icon">🪙 70</div><div>$0.74</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 350</div><div>$3.70</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 700</div><div>$7.40</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 1,400</div><div>$14.80</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 3,500</div><div>$37.00</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 7,000</div><div>$74.00</div></div>
+      <div class="coin-box"><div class="coin-icon">🪙 17,500</div><div>$185.00</div></div>
+      <div class="coin-box custom-trigger">
+        <div class="coin-icon">🪙 Custom</div>
+        <div style="font-size: 13px; color: #999;">Large amount supported</div>
+      </div>
+      <div id="customModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Custom</h2>
+            <span class="close-btn">&times;</span>
+          </div>
+          <div class="modal-body">
+            <div class="custom-input-box">
+              <span class="coin-icon">🪙</span>
+              <input type="text" id="customAmountInput" readonly>
+            </div>
+            <div class="custom-keypad">
+              <button>1</button><button>2</button><button>3</button><button data-action="backspace">⌫</button>
+              <button>4</button><button>5</button><button>6</button><button>00</button>
+              <button>7</button><button>8</button><button>9</button><button>0</button>
+            </div>
+            <div class="modal-total">Total: $<span id="customTotal">0.00</span></div>
+            <button class="recharge-btn">Recharge</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-methods">
+      Payment method: <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" height="14"> <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" height="14"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Discover_Card_logo.svg/320px-Discover_Card_logo.svg.png" height="14"> ...
+    </div>
+
+    <div class="total">Total $<span id="totalAmount">0.00</span></div>
+    <button class="main-recharge-btn">Recharge</button>
+  </div>
+
+  <!-- ✅ CLEAN ORDER SUMMARY MODAL -->
+  <div id="orderModal" style="display: none; position: fixed; top: 0; left: 0; 
+    width: 100vw; height: 100vh; background: rgba(0,0,0,0.4); 
+    z-index: 3000; align-items: center; justify-content: center;">
+
+    <div id="modalCard" class="order-card">
+
+      <!-- ORDER STATE -->
+      <div id="orderState">
+        <div class="order-header">
+          <span>Order Summary</span>
+          <span onclick="closeOrderModal()" class="close-btn">✖</span>
+        </div>
+
+        <div class="order-body">
+          <div class="order-row"><span>Account</span><span id="summaryAccount">username_here</span></div>
+          <div class="order-row"><span>Coins</span><span id="summaryCoins">0 Coins</span></div>
+          <div class="order-row"><span>Amount</span><span id="summaryCoinsAmount">$0.00</span></div>
+          <div class="order-total"><span>Total</span><span id="summaryTotalAmount">$0.00</span></div>
+
+          <div class="order-section-title">Payment Method</div>
+          <div class="payment-option">
+            <div class="payment-left">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa">
+              <span>**** **** **** 12</span>
+            </div>
+            <input type="radio" checked style="accent-color:#fe2c55;">
+          </div>
+        </div>
+
+        <div class="order-footer">
+          <button id="payNowBtn">Pay Now</button>
+        </div>
+      </div>
+
+      <!-- PROCESSING STATE -->
+      <div id="modalLoading" class="loading-block" style="display:none;">
+        <img src="Uj2Jc3Mhim.gif" alt="Loading...">
+        <div class="loader-text">Processing your payment...</div>
+      </div>
+
+      <!-- CONFIRMATION STATE -->
+      <div id="modalConfirmation" style="display:none; text-align:center;">
+        <img src="ticcck.png" alt="Success" class="success-icon"/>
+        <h2>Payment completed</h2>
+        <p>You recharged <strong><span id="confirmCoins">700</span></strong> coins.</p>
+        <button onclick="window.location.reload()" class="go-back-btn">Go back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ SCRIPT -->
+  <script>
+    function closeOrderModal() {
+      document.getElementById("orderModal").style.display = "none";
+      document.getElementById("orderState").style.display = "block";
+      document.getElementById("modalLoading").style.display = "none";
+      document.getElementById("modalConfirmation").style.display = "none";
+    }
+
+    function showOrderModal(coins, amount) {
+      const usernameInput = document.getElementById('usernameInput');
+      const username = usernameInput ? usernameInput.value.trim() : 'Unknown';
+
+      document.getElementById("summaryAccount").textContent = username || 'Unknown';
+      document.getElementById("summaryCoins").textContent = `${coins} Coins`;
+      document.getElementById("summaryCoinsAmount").textContent = `$${amount}`;
+      document.getElementById("summaryTotalAmount").textContent = `$${amount}`;
+
+      document.getElementById("orderModal").style.display = "flex";
+    }
+
+    // Pay Now Flow
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("payNowBtn").addEventListener("click", function () {
+        document.getElementById("orderState").style.display = "none";
+        document.getElementById("modalLoading").style.display = "block";
+
+        setTimeout(function () {
+          document.getElementById("modalLoading").style.display = "none";
+
+          let coins = 0;
+          const selected = document.querySelector('.coin-box.selected');
+          if (selected && !selected.classList.contains('custom-trigger')) {
+            const coinText = selected.querySelector('.coin-icon').textContent;
+            coins = parseInt(coinText.replace(/[^0-9]/g, '') || '0', 10);
+          } else {
+            const raw = document.getElementById('customAmountInput')?.value.replace(/[^0-9]/g, '') || '0';
+            coins = parseInt(raw || '0', 10);
+          }
+
+          document.getElementById("confirmCoins").textContent = coins;
+          document.getElementById("modalConfirmation").style.display = "block";
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
